@@ -1,0 +1,13 @@
+Parsons problems have correct code that is broken into code blocks that have to be put in the correct order. They were originally created by Dale Parsons and Patricia Haden [1] to provide practice on programming principles in a puzzle-like format. There are several variants of Parsons problems such as including unnecessary code as distractors and requiring students to correctly indent the code. Parsons problems were intended to be an engaging way to give students programming practice without requiring students to type code and encounter syntax errors, thus reducing the overall cognitive load on the student when solving the problem. Parsons and Haden found that the majority of students in two first programming courses found Parsons problems useful when first learning Pascal. Parsons and Haden suggested that the appropriate level of difficulty for Parsons problems was that they should be solvable in two or three attempts. Recent work by Ericson, Guzdial, and Morrison [2] has replicated this with Python. This proposal is to develop such a tool for CISC-108, which uses a highly restricted functional subset of Scheme called BSL+ (Beginner Student Language).
+
+The Ericson, et al. tool has the student drag and drop code blocks into an ordered list and optionally indent them; the BSL+ interface would work more like dropping code blocks onto other code blocks at marked locations.
+
+The input to the system would be a file describing a set of problems (the language is simple enough to parse that this is probably literally the solution file, maybe with some minimal extra markup.
+
+The output is either a standalone java application or a server-side system and a very thin AJAX-y client web page (the interface can be nothing more than the problem text, the drag-and-drop blocks, and "check me"/"reset"/"next" buttons). It would be much better if stats where centrally collected (on problem difficulty), and that there is some way to verify completion (a one-way cryptographic code based on the username, for example, for assigning credit).
+
+Stretch goals: 
+* the system could actually do some more complex tutoring, that is, give appropriate feedback when there is an error; provide useful hints.
+* the system could be dynamically adaptive to the student level (using data it collects about problem difficulty). Problems can be placed into learning goal groups, and given initial difficulty ratings. Learning goals in 108 are scaffolded, so there is a fixed progression.
+* taking more advantage of the implicit type information in BSL+ (and the templates for types as taught in 108)
+* partially evaluate blocks for more feedback
